@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.larkfield.claimsone.payment">
+
+    <class name="ClaimPayment" table="CLAIM_PAYMENT">
+        <id name="paymentId" column="PAYMENT_ID" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_CLAIM_PAYMENT</param>
+            </generator>
+        </id>
+        <property name="claimId"     column="CLAIM_ID"     type="long"       not-null="true"/>
+        <property name="paidDate"    column="PAID_DATE"    type="date"       not-null="true"/>
+        <property name="amount"      column="AMOUNT"       type="big_decimal" precision="14" scale="2" not-null="true"/>
+        <!-- 'indemnity' or 'expense' -->
+        <property name="paymentType" column="PAYMENT_TYPE" type="string"     length="10" not-null="true"/>
+    </class>
+
+</hibernate-mapping>

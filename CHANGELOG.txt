@@ -1,0 +1,5 @@
+ClaimsOne change log
+--------------------
+
+1.0.0   2004-03-15  dkowalczyk
+  Initial release. Cut over from the mainframe claims system.

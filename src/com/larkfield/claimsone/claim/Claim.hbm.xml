@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.larkfield.claimsone.claim">
+
+    <class name="Claim" table="CLAIM">
+        <id name="claimId" column="CLAIM_ID" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_CLAIM</param>
+            </generator>
+        </id>
+        <property name="claimNumber"    column="CLAIM_NUMBER"     type="string" length="20" not-null="true" unique="true"/>
+        <property name="policyId"       column="POLICY_ID"        type="long"   not-null="true"/>
+        <property name="regionCode"     column="REGION_CODE"      type="string" length="4" not-null="true"/>
+        <property name="lineOfBusiness" column="LINE_OF_BUSINESS" type="string" length="30"/>
+        <property name="lossDate"       column="LOSS_DATE"        type="date"/>
+        <property name="reportedDate"   column="REPORTED_DATE"    type="date"/>
+        <property name="causeOfLoss"    column="CAUSE_OF_LOSS"    type="string" length="60"/>
+        <property name="claimStatus"    column="CLAIM_STATUS"     type="string" length="12" not-null="true"/>
+        <property name="closedDate"     column="CLOSED_DATE"      type="date"/>
+    </class>
+
+</hibernate-mapping>

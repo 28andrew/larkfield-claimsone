@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ClaimsOne build. Run "ant dist" for the war + extract jar.
+  JDK and Oracle client versions: see README.txt
+-->
+<project name="claimsone" default="dist" basedir=".">
+
+    <property name="src.dir"    value="src"/>
+    <property name="conf.dir"   value="conf"/>
+    <property name="web.dir"    value="web"/>
+    <property name="lib.dir"    value="lib"/>
+    <property name="build.dir"  value="build"/>
+    <property name="dist.dir"   value="dist"/>
+    <property name="javac.source" value="1.4"/>
+    <property name="javac.target" value="1.4"/>
+    <property name="app.version" value="4.12.0"/>
+
+    <path id="compile.classpath">
+        <fileset dir="${lib.dir}" includes="**/*.jar"/>
+    </path>
+
+    <target name="init">
+        <tstamp/>
+        <mkdir dir="${build.dir}/classes"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init">
+        <javac srcdir="${src.dir}" destdir="${build.dir}/classes"
+               source="${javac.source}" target="${javac.target}"
+               debug="true" encoding="ISO-8859-1" includeantruntime="false">
+            <classpath refid="compile.classpath"/>
+        </javac>
+        <!-- hbm.xml and .sql live next to the classes -->
+        <copy todir="${build.dir}/classes">
+            <fileset dir="${src.dir}" includes="**/*.xml,**/*.sql"/>
+            <fileset dir="${conf.dir}" includes="*.xml,*.properties"/>
+        </copy>
+    </target>
+
+    <target name="war" depends="compile">
+        <war destfile="${dist.dir}/claimsone.war" webxml="${web.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.dir}" excludes="WEB-INF/web.xml"/>
+            <classes dir="${build.dir}/classes"/>
+            <lib dir="${lib.dir}" excludes="servlet-api*.jar,junit*.jar"/>
+        </war>
+    </target>
+
+    <target name="dist" depends="war"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
