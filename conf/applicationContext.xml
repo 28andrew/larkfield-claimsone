@@ -33,4 +33,9 @@
     <bean id="claimDao" class="com.larkfield.claimsone.claim.ClaimDao">
         <property name="sessionFactory" ref="sessionFactory"/>
     </bean>
+
+    <bean id="checkRegisterExtract" class="com.larkfield.claimsone.payment.CheckRegisterExtract">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="outputDir" value="/data/finance/outbound"/>
+    </bean>
 </beans>

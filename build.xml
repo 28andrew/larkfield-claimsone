@@ -46,7 +46,18 @@
         </war>
     </target>
 
-    <target name="dist" depends="war"/>
+    <!-- nightly batch (check register). Scheduled in Control-M job CLM_CHKREG_NIGHTLY -->
+    <target name="extract-jar" depends="compile">
+        <jar destfile="${dist.dir}/claimsone-extract.jar">
+            <fileset dir="${build.dir}/classes"/>
+            <manifest>
+                <attribute name="Main-Class" value="com.larkfield.claimsone.payment.CheckRegisterExtract"/>
+                <attribute name="Implementation-Version" value="${app.version}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="dist" depends="war,extract-jar"/>
 
     <target name="clean">
         <delete dir="${build.dir}"/>
