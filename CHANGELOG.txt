@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+1.2.3   2006-05-11  lmarchetti
+  CLM-1377  NPE on claim detail when LOSS_DATE null (converted claims).
+
 1.1.0   2004-09-02  dkowalczyk
   CLM-1123  Nightly check register extract for Finance.
 

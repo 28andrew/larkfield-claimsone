@@ -16,7 +16,12 @@
       <th>Region</th><td><c:out value="${claim.regionCode}"/></td></tr>
   <tr><th>Line</th><td><c:out value="${claim.lineOfBusiness}"/></td>
       <th>Status</th><td><c:out value="${claim.claimStatus}"/></td></tr>
-  <tr><th>Loss date</th><td><fmt:formatDate value="${claim.lossDate}" pattern="MM/dd/yyyy"/></td>
+  <%-- CLM-1377 converted mainframe claims can have no loss date --%>
+  <tr><th>Loss date</th><td>
+      <c:choose>
+        <c:when test="${claim.lossDate != null}"><fmt:formatDate value="${claim.lossDate}" pattern="MM/dd/yyyy"/></c:when>
+        <c:otherwise><i>not on file</i></c:otherwise>
+      </c:choose></td>
       <th>Reported</th><td><fmt:formatDate value="${claim.reportedDate}" pattern="MM/dd/yyyy"/></td></tr>
   <tr><th>Cause of loss</th><td colspan="3"><c:out value="${claim.causeOfLoss}"/></td></tr>
 </table>
