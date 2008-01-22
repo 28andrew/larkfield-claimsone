@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+2.0.0   2008-01-22  lmarchetti
+  CLM-1902  Spring 2.5, @Controller web tier, Java 5.
+
 1.2.3   2006-05-11  lmarchetti
   CLM-1377  NPE on claim detail when LOSS_DATE null (converted claims).
 

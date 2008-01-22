@@ -1,9 +1,9 @@
 Third party jars. Not checked in, pull from \\fs01\dev\claimsone\lib
 (or Artifactory, libs-legacy-local/claimsone/).
 
-  spring-1.2.6.jar
-  hibernate-3.0.5.jar
-  commons-dbcp-1.2.1.jar
+  spring-2.5.6.jar
+  spring-webmvc-2.5.6.jar
+  hibernate-3.2.6.ga.jar
   commons-logging-1.0.4.jar
   commons-collections-3.1.jar
   dom4j-1.6.1.jar
