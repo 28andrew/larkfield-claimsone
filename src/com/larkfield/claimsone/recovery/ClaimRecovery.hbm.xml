@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.larkfield.claimsone.recovery">
+
+    <class name="ClaimRecovery" table="CLAIM_RECOVERY">
+        <id name="recoveryId" column="RECOVERY_ID" type="long">
+            <generator class="sequence">
+                <param name="sequence">SEQ_CLAIM_RECOVERY</param>
+            </generator>
+        </id>
+        <property name="claimId"         column="CLAIM_ID"         type="long"        not-null="true"/>
+        <property name="recoveryDate"    column="RECOVERY_DATE"    type="date"        not-null="true"/>
+        <property name="amount"          column="AMOUNT"           type="big_decimal" precision="14" scale="2" not-null="true"/>
+        <!-- 'Subrogation' or 'Salvage', see RecoveryType -->
+        <property name="recoveryType"    column="RECOVERY_TYPE"    type="string"      length="20" not-null="true"/>
+    </class>
+
+</hibernate-mapping>

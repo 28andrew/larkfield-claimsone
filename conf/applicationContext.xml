@@ -21,6 +21,7 @@
             <list>
                 <value>com/larkfield/claimsone/claim/Claim.hbm.xml</value>
                 <value>com/larkfield/claimsone/payment/ClaimPayment.hbm.xml</value>
+                <value>com/larkfield/claimsone/recovery/ClaimRecovery.hbm.xml</value>
             </list>
         </property>
         <property name="hibernateProperties">
@@ -41,6 +42,15 @@
 
     <bean id="claimDao" class="com.larkfield.claimsone.claim.ClaimDao">
         <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+
+    <bean id="recoveryDao" class="com.larkfield.claimsone.recovery.RecoveryDao">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+
+    <bean id="recoveryPostingService" class="com.larkfield.claimsone.recovery.RecoveryPostingService">
+        <property name="claimDao" ref="claimDao"/>
+        <property name="recoveryDao" ref="recoveryDao"/>
     </bean>
 
     <bean id="checkRegisterExtract" class="com.larkfield.claimsone.payment.CheckRegisterExtract">

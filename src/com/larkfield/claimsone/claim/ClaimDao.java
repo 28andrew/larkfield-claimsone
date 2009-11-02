@@ -24,6 +24,11 @@ public class ClaimDao extends HibernateDaoSupport {
                 "from ClaimPayment p where p.claimId = ? order by p.paidDate", claimId);
     }
 
+    public List findRecoveries(Long claimId) {
+        return getHibernateTemplate().find(
+                "from ClaimRecovery r where r.claimId = ? order by r.recoveryDate, r.recoveryId", claimId);
+    }
+
     public void save(Claim claim) {
         getHibernateTemplate().saveOrUpdate(claim);
     }
