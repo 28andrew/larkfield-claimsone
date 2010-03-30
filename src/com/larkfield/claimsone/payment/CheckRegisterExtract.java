@@ -30,7 +30,8 @@ import org.springframework.util.FileCopyUtils;
  * figures in the quarterly board pack, so do not change the layout without
  * talking to Finance first (Controller's office).
  * <p>
- * Gross indemnity only for now.
+ * Net paid = gross indemnity - recoveries, with recoveries summed once per
+ * claim. See check_register_extract.sql (CLM-2291).
  * <p>
  * Run: java -jar claimsone-extract.jar [yyyyMMdd from] [yyyyMMdd to]
  * Defaults to yesterday. Control-M job CLM_CHKREG_NIGHTLY, 02:30.
@@ -73,13 +74,14 @@ public class CheckRegisterExtract {
             w.newLine();
             jdbc.query(sql, params, new RowCallbackHandler() {
                 public void processRow(ResultSet rs) throws SQLException {
-                    BigDecimal amount = rs.getBigDecimal("gross_paid");
+                    BigDecimal amount = rs.getBigDecimal("net_paid");
                     try {
                         w.write("D" + DELIM + rs.getString("region_name")
                                 + DELIM + rs.getString("claim_number")
                                 + DELIM + rs.getString("line_of_business")
                                 + DELIM + rs.getInt("checks_issued")
                                 + DELIM + rs.getBigDecimal("gross_paid").toPlainString()
+                                + DELIM + rs.getBigDecimal("recovered").toPlainString()
                                 + DELIM + amount.toPlainString());
                         w.newLine();
                     } catch (IOException e) {
