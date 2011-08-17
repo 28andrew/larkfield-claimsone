@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+3.4.2   2011-08-17  tbeaulieu
+  CLM-2604  DailyRollingFileAppender. Hibernate SQL logging off in prod.
+
 3.2.1   2010-03-30  rvenkataraman
   CLM-2291  Check register nets recoveries once per claim.
 
