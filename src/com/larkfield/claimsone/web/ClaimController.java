@@ -56,7 +56,7 @@ public class ClaimController {
         try {
             Date recoveryDate = new SimpleDateFormat("MM/dd/yyyy").parse(form.getRecoveryDate());
             recoveryPostingService.postRecovery(form.getClaimId(), form.getRecoveryType(),
-                    new BigDecimal(form.getAmount()), recoveryDate);
+                    form.getRecoverySource(), new BigDecimal(form.getAmount()), recoveryDate);
         } catch (Exception e) {
             // TODO proper validation messages, for now show what the service said
             log.warn("recovery post failed for claim " + form.getClaimId() + ": " + e.getMessage());

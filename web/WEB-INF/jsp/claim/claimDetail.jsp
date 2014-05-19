@@ -38,10 +38,11 @@
 
 <h3>Recoveries</h3>
 <table class="grid" cellpadding="2" cellspacing="0">
-  <tr><th>Date</th><th>Type</th><th align="right">Amount</th></tr>
+  <tr><th>Date</th><th>Type</th><th>Source</th><th align="right">Amount</th></tr>
   <c:forEach var="r" items="${recoveries}">
   <tr><td><fmt:formatDate value="${r.recoveryDate}" pattern="MM/dd/yyyy"/></td>
       <td><c:out value="${r.recoveryType}"/></td>
+      <td><c:out value="${r.recoverySource}"/></td>
       <td align="right"><fmt:formatNumber value="${r.amount}" type="currency"/></td></tr>
   </c:forEach>
 </table>

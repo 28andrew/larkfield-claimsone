@@ -18,6 +18,8 @@ public class ClaimRecovery implements Serializable {
     private Date recoveryDate;
     private BigDecimal amount;
     private String recoveryType;
+    private String recoverySource;
+    private BigDecimal recoveredAmount;
 
     public Long getRecoveryId() { return recoveryId; }
     public void setRecoveryId(Long recoveryId) { this.recoveryId = recoveryId; }
@@ -33,4 +35,10 @@ public class ClaimRecovery implements Serializable {
 
     public String getRecoveryType() { return recoveryType; }
     public void setRecoveryType(String recoveryType) { this.recoveryType = recoveryType; }
+
+    public String getRecoverySource() { return recoverySource; }
+    public void setRecoverySource(String recoverySource) { this.recoverySource = recoverySource; }
+
+    public BigDecimal getRecoveredAmount() { return recoveredAmount; }
+    public void setRecoveredAmount(BigDecimal recoveredAmount) { this.recoveredAmount = recoveredAmount; }
 }

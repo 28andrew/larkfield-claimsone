@@ -20,6 +20,12 @@
         <form:option value="Subrogation"/>
         <form:option value="Salvage"/>
       </form:select></td></tr>
+    <tr><th>Source</th><td>
+      <form:select path="recoverySource">
+        <form:option value="in_house" label="In house"/>
+        <form:option value="salvage_auction" label="Salvage auction"/>
+      </form:select>
+    </td></tr>
     <tr><th>Recovery date</th><td><form:input path="recoveryDate" size="10"/> (MM/DD/YYYY)</td></tr>
     <tr><th>Amount</th><td><form:input path="amount" size="12"/></td></tr>
   </table>

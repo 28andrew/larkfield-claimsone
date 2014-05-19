@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+4.6.0   2014-05-19  rvenkataraman
+  CLM-3018  RECOVERY_SOURCE and RECOVERED_AMOUNT on CLAIM_RECOVERY.
+
 3.4.2   2011-08-17  tbeaulieu
   CLM-2604  DailyRollingFileAppender. Hibernate SQL logging off in prod.
 

@@ -16,6 +16,9 @@
         <property name="amount"          column="AMOUNT"           type="big_decimal" precision="14" scale="2" not-null="true"/>
         <!-- 'Subrogation' or 'Salvage', see RecoveryType -->
         <property name="recoveryType"    column="RECOVERY_TYPE"    type="string"      length="20" not-null="true"/>
+        <!-- see RecoverySource -->
+        <property name="recoverySource"  column="RECOVERY_SOURCE"  type="string"      length="30" not-null="true"/>
+        <property name="recoveredAmount" column="RECOVERED_AMOUNT" type="big_decimal" precision="14" scale="2"/>
     </class>
 
 </hibernate-mapping>

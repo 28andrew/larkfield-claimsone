@@ -37,11 +37,19 @@ public class RecoveryPostingService {
      * Post an in-house subrogation or a salvage recovery. One per claim per type.
      */
     @Transactional
-    public ClaimRecovery postRecovery(Long claimId, String recoveryType, BigDecimal amount, Date recoveryDate) {
+    public ClaimRecovery postRecovery(Long claimId, String recoveryType, String recoverySource,
+                                      BigDecimal amount, Date recoveryDate) {
         Claim claim = loadPostableClaim(claimId);
         checkAmount(amount);
         if (!RecoveryType.isValid(recoveryType)) {
             throw new IllegalArgumentException("Unknown recovery type: " + recoveryType);
+        }
+        if (!RecoverySource.isValid(recoverySource)) {
+            throw new IllegalArgumentException("Unknown recovery source: " + recoverySource);
+        }
+        if (RecoveryType.SALVAGE.equals(recoveryType) && !RecoverySource.SALVAGE_AUCTION.equals(recoverySource)) {
+            // CLM-3018 all salvage goes through the auction yards now
+            throw new IllegalArgumentException("Salvage must be posted with source salvage_auction");
         }
         if (recoveryDao.countByClaimAndType(claimId, recoveryType) > 0) {
             throw new IllegalStateException(recoveryType + " recovery already posted on claim " + claim.getClaimNumber());
@@ -52,6 +60,8 @@ public class RecoveryPostingService {
         r.setRecoveryDate(recoveryDate);
         r.setAmount(amount);
         r.setRecoveryType(recoveryType);
+        r.setRecoverySource(recoverySource);
+        r.setRecoveredAmount(amount);
         recoveryDao.save(r);
         log.info("posted " + recoveryType + " " + amount + " on claim " + claim.getClaimNumber());
         return r;
