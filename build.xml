@@ -6,6 +6,7 @@
 <project name="claimsone" default="dist" basedir=".">
 
     <property name="src.dir"    value="src"/>
+    <property name="test.dir"   value="test"/>
     <property name="conf.dir"   value="conf"/>
     <property name="web.dir"    value="web"/>
     <property name="lib.dir"    value="lib"/>
@@ -36,6 +37,29 @@
             <fileset dir="${src.dir}" includes="**/*.xml,**/*.sql"/>
             <fileset dir="${conf.dir}" includes="*.xml,*.properties"/>
         </copy>
+    </target>
+
+    <target name="test" depends="compile">
+        <mkdir dir="${build.dir}/test-classes"/>
+        <mkdir dir="${build.dir}/test-reports"/>
+        <javac srcdir="${test.dir}" destdir="${build.dir}/test-classes"
+               source="${javac.source}" target="${javac.target}" includeantruntime="false">
+            <classpath>
+                <path refid="compile.classpath"/>
+                <pathelement location="${build.dir}/classes"/>
+            </classpath>
+        </javac>
+        <junit printsummary="yes" haltonfailure="yes" fork="yes">
+            <classpath>
+                <path refid="compile.classpath"/>
+                <pathelement location="${build.dir}/classes"/>
+                <pathelement location="${build.dir}/test-classes"/>
+            </classpath>
+            <formatter type="xml"/>
+            <batchtest todir="${build.dir}/test-reports">
+                <fileset dir="${test.dir}" includes="**/*Test.java"/>
+            </batchtest>
+        </junit>
     </target>
 
     <target name="war" depends="compile">

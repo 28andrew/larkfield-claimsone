@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+4.6.1   2015-02-03  tbeaulieu
+  CLM-3150  Unit tests for RecoveryPostingService.
+
 4.6.0   2014-05-19  rvenkataraman
   CLM-3018  RECOVERY_SOURCE and RECOVERED_AMOUNT on CLAIM_RECOVERY.
 

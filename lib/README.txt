@@ -13,3 +13,4 @@ Third party jars. Not checked in, pull from \\fs01\dev\claimsone\lib
   jstl-1.1.2.jar, standard-1.1.2.jar
   ojdbc14.jar
   servlet-api-2.4.jar (compile only)
+  junit-4.12.jar, hamcrest-core-1.3.jar (test only)
