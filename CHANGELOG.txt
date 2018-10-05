@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+4.10.0  2018-10-05  pnatarajan
+  CLM-3720  Java 8, ojdbc8, Tomcat 8.5.
+
 4.6.1   2015-02-03  tbeaulieu
   CLM-3150  Unit tests for RecoveryPostingService.
 
