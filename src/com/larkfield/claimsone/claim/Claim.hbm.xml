@@ -20,6 +20,9 @@
         <property name="causeOfLoss"    column="CAUSE_OF_LOSS"    type="string" length="60"/>
         <property name="claimStatus"    column="CLAIM_STATUS"     type="string" length="12" not-null="true"/>
         <property name="closedDate"     column="CLOSED_DATE"      type="date"/>
+        <!-- CLM-4012 set by trigger TRG_CLAIM_AUDIT -->
+        <property name="createdAt"      column="CREATED_AT"       type="timestamp" insert="false" update="false"/>
+        <property name="updatedAt"      column="UPDATED_AT"       type="timestamp" insert="false" update="false"/>
     </class>
 
 </hibernate-mapping>

@@ -27,6 +27,8 @@ public class Claim implements Serializable {
     private String causeOfLoss;
     private String claimStatus;
     private Date closedDate;
+    private Date createdAt;
+    private Date updatedAt;
 
     public Long getClaimId() { return claimId; }
     public void setClaimId(Long claimId) { this.claimId = claimId; }
@@ -57,6 +59,12 @@ public class Claim implements Serializable {
 
     public Date getClosedDate() { return closedDate; }
     public void setClosedDate(Date closedDate) { this.closedDate = closedDate; }
+
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
+
+    public Date getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Date updatedAt) { this.updatedAt = updatedAt; }
 
     public boolean isVoid() {
         return STATUS_VOID.equals(claimStatus);

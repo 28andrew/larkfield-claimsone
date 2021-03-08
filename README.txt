@@ -20,3 +20,5 @@ Layout
 Notes
   - Do not edit migrations that have shipped. Add a new V<date>__ script.
   - Money columns are NUMBER(14,2). Use BigDecimal in Java, never double.
+  - CLAIMSONE tables are replicated to the analytics warehouse by Fivetran
+    (log based). Schema changes need a heads up to the data team.
