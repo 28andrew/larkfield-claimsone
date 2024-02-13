@@ -1,6 +1,9 @@
 ClaimsOne change log
 --------------------
 
+4.11.2  2024-02-13  pnatarajan
+  CLM-4355  log4j 1.2.17 replaced with reload4j 1.2.25 (CVE-2019-17571).
+
 4.11.0  2021-03-08  pnatarajan
   CLM-4012  CREATED_AT / UPDATED_AT on CLAIM, supplemental logging for
             Fivetran replication to Snowflake.

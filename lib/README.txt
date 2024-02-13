@@ -9,7 +9,7 @@ Third party jars. Not checked in, pull from \\fs01\dev\claimsone\lib
   dom4j-1.6.1.jar
   cglib-nodep-2.1_3.jar
   jta-1.0.1B.jar
-  log4j-1.2.17.jar
+  reload4j-1.2.25.jar
   jstl-1.1.2.jar, standard-1.1.2.jar
   ojdbc8-19.3.0.0.jar
   servlet-api-2.4.jar (compile only)
