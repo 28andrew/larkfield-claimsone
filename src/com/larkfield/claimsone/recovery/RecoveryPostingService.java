@@ -15,6 +15,18 @@ import com.larkfield.claimsone.claim.ClaimDao;
  * A recovery reduces net paid on the claim. It is not a payment and never
  * goes on the check register as a check line, Finance nets it at claim level
  * (see CheckRegisterExtract).
+ * <p>
+ * CLM-4471 (June 2026): vendor subrogation (Brightline Recovery Partners)
+ * remits in installments. Each remittance is posted as its own CLAIM_RECOVERY
+ * row with RECOVERY_SOURCE = 'vendor_installment' and the same CLAIM_ID, so
+ * one claim can now have several recovery rows. Before this there was at most
+ * one row per claim per recovery type (UK_CLMREC_CLAIM_TYPE, dropped in
+ * V2026_06_24__vendor_subro_installments.sql).
+ * <p>
+ * NOTE for downstream consumers (extracts, warehouse, reports): sum recoveries
+ * per claim BEFORE joining to CLAIM_PAYMENT. Joining CLAIM_RECOVERY to
+ * CLAIM_PAYMENT on CLAIM_ID alone repeats every payment once per installment.
+ * check_register_extract.sql already does it the right way (CLM-2291).
  *
  * @author rvenkataraman
  */
@@ -51,7 +63,10 @@ public class RecoveryPostingService {
             // CLM-3018 all salvage goes through the auction yards now
             throw new IllegalArgumentException("Salvage must be posted with source salvage_auction");
         }
-        if (recoveryDao.countByClaimAndType(claimId, recoveryType) > 0) {
+        if (RecoverySource.VENDOR_INSTALLMENT.equals(recoverySource)) {
+            throw new IllegalArgumentException("Vendor installments are posted by the remittance feed, use postVendorInstallment");
+        }
+        if (recoveryDao.countByClaimTypeAndSource(claimId, recoveryType, recoverySource) > 0) {
             throw new IllegalStateException(recoveryType + " recovery already posted on claim " + claim.getClaimNumber());
         }
 
@@ -64,6 +79,29 @@ public class RecoveryPostingService {
         r.setRecoveredAmount(amount);
         recoveryDao.save(r);
         log.info("posted " + recoveryType + " " + amount + " on claim " + claim.getClaimNumber());
+        return r;
+    }
+
+    /**
+     * Post one Brightline remittance. Called once per installment by the
+     * remittance feed, so the same claim gets several rows over time.
+     * Recovery type is always Subrogation.
+     */
+    @Transactional
+    public ClaimRecovery postVendorInstallment(Long claimId, BigDecimal amount, Date remitDate, String vendorRef) {
+        Claim claim = loadPostableClaim(claimId);
+        checkAmount(amount);
+
+        ClaimRecovery r = new ClaimRecovery();
+        r.setClaimId(claimId);
+        r.setRecoveryDate(remitDate);
+        r.setAmount(amount);
+        r.setRecoveryType(RecoveryType.SUBROGATION);
+        r.setRecoverySource(RecoverySource.VENDOR_INSTALLMENT);
+        r.setRecoveredAmount(amount);
+        recoveryDao.save(r);
+        log.info("posted vendor installment " + amount + " (ref " + vendorRef + ") on claim "
+                + claim.getClaimNumber() + ", claim total now " + recoveryDao.sumByClaim(claimId));
         return r;
     }
 

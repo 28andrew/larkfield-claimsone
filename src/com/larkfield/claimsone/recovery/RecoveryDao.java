@@ -26,6 +26,13 @@ public class RecoveryDao extends HibernateDaoSupport {
         return ((Number) l.get(0)).intValue();
     }
 
+    public int countByClaimTypeAndSource(Long claimId, String recoveryType, String recoverySource) {
+        List l = getHibernateTemplate().find(
+                "select count(*) from ClaimRecovery r where r.claimId = ? and r.recoveryType = ? and r.recoverySource = ?",
+                new Object[] { claimId, recoveryType, recoverySource });
+        return ((Number) l.get(0)).intValue();
+    }
+
     /** Total recovered on the claim, all rows. */
     public BigDecimal sumByClaim(Long claimId) {
         List l = getHibernateTemplate().find(

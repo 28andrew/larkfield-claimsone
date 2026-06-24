@@ -68,6 +68,15 @@ public class RecoveryPostingServiceTest {
                 new BigDecimal("-1.00"), new Date());
     }
 
+    @Test
+    public void vendorInstallmentsStackOnSameClaim() {
+        service.postVendorInstallment(new Long(100), new BigDecimal("1200.00"), new Date(), "BRL-88121-1");
+        service.postVendorInstallment(new Long(100), new BigDecimal("1200.00"), new Date(), "BRL-88121-2");
+        service.postVendorInstallment(new Long(100), new BigDecimal("600.00"), new Date(), "BRL-88121-3");
+        assertEquals(3, recoveryDao.saved.size());
+        assertEquals(new BigDecimal("3000.00"), recoveryDao.sumByClaim(new Long(100)));
+    }
+
     static class StubClaimDao extends ClaimDao {
         private final Claim claim;
         StubClaimDao(Claim claim) { this.claim = claim; }
@@ -84,6 +93,15 @@ public class RecoveryPostingServiceTest {
             for (Iterator it = saved.iterator(); it.hasNext();) {
                 ClaimRecovery r = (ClaimRecovery) it.next();
                 if (r.getClaimId().equals(claimId) && r.getRecoveryType().equals(type)) n++;
+            }
+            return n;
+        }
+        public int countByClaimTypeAndSource(Long claimId, String type, String source) {
+            int n = 0;
+            for (Iterator it = saved.iterator(); it.hasNext();) {
+                ClaimRecovery r = (ClaimRecovery) it.next();
+                if (r.getClaimId().equals(claimId) && r.getRecoveryType().equals(type)
+                        && r.getRecoverySource().equals(source)) n++;
             }
             return n;
         }

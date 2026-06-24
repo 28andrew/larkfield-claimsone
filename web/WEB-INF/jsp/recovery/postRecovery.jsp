@@ -25,6 +25,7 @@
         <form:option value="in_house" label="In house"/>
         <form:option value="salvage_auction" label="Salvage auction"/>
       </form:select>
+      <%-- vendor_installment is posted by the Brightline remittance feed, not from this screen --%>
     </td></tr>
     <tr><th>Recovery date</th><td><form:input path="recoveryDate" size="10"/> (MM/DD/YYYY)</td></tr>
     <tr><th>Amount</th><td><form:input path="amount" size="12"/></td></tr>

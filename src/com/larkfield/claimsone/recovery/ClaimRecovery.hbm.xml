@@ -5,6 +5,7 @@
 
 <hibernate-mapping package="com.larkfield.claimsone.recovery">
 
+    <!-- CLM-4471: CLAIM_ID is no longer unique per RECOVERY_TYPE (vendor installments) -->
     <class name="ClaimRecovery" table="CLAIM_RECOVERY">
         <id name="recoveryId" column="RECOVERY_ID" type="long">
             <generator class="sequence">
